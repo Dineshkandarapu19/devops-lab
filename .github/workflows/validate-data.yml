@@ -1,0 +1,28 @@
+name: Validate Practice Data
+
+on:
+  push:
+    branches:
+      - feature/task-01
+      - develop
+  pull_request:
+    branches:
+      - develop
+      - main
+
+jobs:
+  validate-csv:
+    name: CSV Validation
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run CSV validation
+        run: python scripts/validate_data.py
